@@ -15,6 +15,7 @@
 .card-body{padding:2rem 2.5rem 2.5rem}.card-body .region{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:.4rem}.card-body h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:1rem;line-height:1.2}.card-body .description{font-size:1.05rem;color:var(--mid);line-height:1.8;margin-bottom:1.5rem}
 .facts-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--light-border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}.fact{background:var(--cream);padding:.8rem .5rem;text-align:center}.fact .fact-label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:.25rem}.fact .fact-value{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--navy);font-weight:600}
 .detail-section{margin-bottom:.75rem}.detail-section .detail-label{font-weight:700;color:var(--teal);font-size:.9rem;margin-bottom:.2rem}.detail-section .detail-value{font-size:.95rem;color:var(--mid);line-height:1.65}.cost-badge{display:inline-block;margin-top:1rem;padding:.5rem 1.25rem;background:var(--navy);color:var(--gold);border-radius:6px;font-weight:600;font-size:.9rem}
+.trail-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--light-border)}.trail-links a{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .9rem;border-radius:5px;font-size:.82rem;font-weight:600;text-decoration:none;letter-spacing:.3px;transition:all .2s ease}.trail-links a.link-official{background:#eaf4f2;color:var(--teal)}.trail-links a.link-official:hover{background:var(--teal);color:#fff}.trail-links a.link-guide{background:#fdf0ec;color:var(--accent)}.trail-links a.link-guide:hover{background:var(--accent);color:#fff}.trail-links a.link-wiki{background:#eef1f6;color:var(--navy)}.trail-links a.link-wiki:hover{background:var(--navy);color:#fff}
 .planning{background:var(--navy);color:#fff;padding:5rem 2rem;margin-top:3rem}.planning-inner{max-width:800px;margin:0 auto}.planning h2{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:.5rem}.planning .rule{width:50px;height:2px;background:var(--gold);margin-bottom:2.5rem}.planning-item{margin-bottom:1.5rem}.planning-item .p-label{color:var(--gold);font-weight:700;font-size:.95rem}.planning-item p{color:rgba(255,255,255,.8);font-size:1rem;line-height:1.75}
 .picks{max-width:800px;margin:0 auto;padding:5rem 2rem}.picks h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--navy);margin-bottom:.5rem}.picks .rule{width:50px;height:2px;background:var(--gold);margin-bottom:2.5rem}.pick{margin-bottom:1.25rem;padding-left:1rem;border-left:3px solid var(--gold)}.pick .pick-label{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:1.05rem}.pick p{color:var(--mid);font-size:1rem;line-height:1.7}
 footer{text-align:center;padding:2rem;font-size:.85rem;color:var(--mid);border-top:1px solid var(--light-border)}
@@ -49,85 +50,100 @@ const trailData = [
       wiki:"Tour du Mont Blanc", why:"Main image from the Wikipedia article about the TMB hiking route itself",
       distance:"110 mi / 170 km", duration:"7–11 days", difficulty:"Moderate", season:"Late Jun – Sep",
       description:"The gold standard for hut-to-hut trekking. Circles the entire Mont Blanc massif through three countries, crossing high passes with staggering views of glaciers, wildflower meadows, and Europe's highest peak.",
-      highlights:"Views of Mont Blanc from every angle, crossing into three countries, the dramatic Grand Col Ferret, Italian Val Ferret.", accommodation:"Mountain refuges, valley hotels, charming auberges.", luggage:"Excellent. Multiple operators offer daily luggage transfer.", cost:"$2,000–$3,500/person" },
+      highlights:"Views of Mont Blanc from every angle, crossing into three countries, the dramatic Grand Col Ferret, Italian Val Ferret.", accommodation:"Mountain refuges, valley hotels, charming auberges.", luggage:"Excellent. Multiple operators offer daily luggage transfer.", cost:"$2,000–$3,500/person",
+      links:{official:"https://www.autourdumontblanc.com/en/",guide:"https://www.thehiking.club/tour-du-mont-blanc",wiki:"https://en.wikipedia.org/wiki/Tour_du_Mont_Blanc"} },
     { name:"Walker's Haute Route", region:"Switzerland · France",
       wiki:"Haute Route", why:"Main image from the Haute Route Wikipedia article — shows Chamonix-to-Zermatt alpine terrain",
       distance:"120 mi / 190 km", duration:"12–14 days", difficulty:"Challenging", season:"Jul – Sep",
       description:"The hiking version of the legendary mountaineering route from Chamonix to Zermatt. Traverses the Pennine Alps beneath some of Europe's highest peaks, finishing with the Matterhorn on the horizon.",
-      highlights:"A dozen 4,000m peaks including the Matterhorn. Wild passes above 2,800m. Charming Swiss villages.", accommodation:"Mountain hotels, valley inns, refuges.", luggage:"Valley-to-valley stages. Daypack on high passes.", cost:"$3,000–$5,000/person" },
+      highlights:"A dozen 4,000m peaks including the Matterhorn. Wild passes above 2,800m. Charming Swiss villages.", accommodation:"Mountain hotels, valley inns, refuges.", luggage:"Valley-to-valley stages. Daypack on high passes.", cost:"$3,000–$5,000/person",
+      links:{official:"https://www.chamonix.net/english/summer-activities/trekking/haute-route",guide:"https://www.thehiking.club/walkers-haute-route",wiki:"https://en.wikipedia.org/wiki/Haute_Route"} },
     { name:"Bernese Oberland Trail", region:"Switzerland",
       wiki:"Bernese Oberland", why:"Main image from Bernese Oberland article — shows the iconic Eiger/Mönch/Jungfrau region",
       distance:"50–70 mi / 80–110 km", duration:"5–8 days", difficulty:"Moderate", season:"Jun – Oct",
       description:"Walk beneath the Eiger, Mönch, and Jungfrau through emerald valleys with thundering waterfalls. Stay in villages like Grindelwald, Mürren, and Lauterbrunnen.",
-      highlights:"Eiger north face, Lauterbrunnen's 72 waterfalls, car-free Mürren on a cliff edge.", accommodation:"Swiss hotels and gasthofs.", luggage:"Well-organized valley transfers.", cost:"$2,500–$4,000/person" },
+      highlights:"Eiger north face, Lauterbrunnen's 72 waterfalls, car-free Mürren on a cliff edge.", accommodation:"Swiss hotels and gasthofs.", luggage:"Well-organized valley transfers.", cost:"$2,500–$4,000/person",
+      links:{official:"https://www.jungfrau.ch/en-gb/",guide:"https://www.alpineexploratory.com/walking-guides/bernese-oberland.html",wiki:"https://en.wikipedia.org/wiki/Bernese_Oberland"} },
     { name:"Tour of the Jungfrau", region:"Switzerland",
       wiki:"Jungfrau", why:"Main image from Jungfrau Wikipedia article — the peak this circuit surrounds",
       distance:"40–50 mi / 65–80 km", duration:"5–7 days", difficulty:"Moderate", season:"Jun – Oct",
       description:"A shorter circuit around the Jungfrau massif — less famous than the TMB but arguably as beautiful. World-class scenery without a two-week commitment.",
-      highlights:"Glacier views, Lauterbrunnen valley, panoramic ridge walks, Mürren and Wengen.", accommodation:"Swiss mountain hotels and village inns.", luggage:"Available throughout.", cost:"$2,000–$3,500/person" },
+      highlights:"Glacier views, Lauterbrunnen valley, panoramic ridge walks, Mürren and Wengen.", accommodation:"Swiss mountain hotels and village inns.", luggage:"Available throughout.", cost:"$2,000–$3,500/person",
+      links:{official:"https://www.jungfrau.ch/en-gb/",guide:"https://www.alpineexploratory.com/walking-guides/bernese-oberland.html",wiki:"https://en.wikipedia.org/wiki/Jungfrau"} },
   ]},
   { section:"Italy", sectionTitle:"Dolomites, Monte Rosa & Tuscany", trails:[
     { name:"Tour of Monte Rosa", region:"Italy · Switzerland",
       wiki:"Monte Rosa", why:"Main image from Monte Rosa article — Europe's second-highest massif, which this trail circuits",
       distance:"95 mi / 150 km", duration:"9–11 days", difficulty:"Challenging", season:"Jul – Sep",
       description:"A magnificent circuit around Europe's second-highest massif. Less crowded than the TMB. Discover Walser culture and impressive glacier scenery.",
-      highlights:"The Monte Rosa east face, Theodul Pass with Matterhorn views, Walser villages.", accommodation:"Italian rifugios, Swiss hotels, valley inns.", luggage:"Available on most stages.", cost:"$2,000–$3,500/person" },
+      highlights:"The Monte Rosa east face, Theodul Pass with Matterhorn views, Walser villages.", accommodation:"Italian rifugios, Swiss hotels, valley inns.", luggage:"Available on most stages.", cost:"$2,000–$3,500/person",
+      links:{official:"https://www.monterosa-ski.com/en",guide:"https://monttrekking.com/tour/tour_of_monte_rosa.php",wiki:"https://en.wikipedia.org/wiki/Monte_Rosa"} },
     { name:"Alta Via 1 — Dolomites", region:"Italy",
       wiki:"Alta Via 1", why:"Main image from Alta Via 1 article — shows the actual Dolomite terrain hikers traverse",
       distance:"75 mi / 120 km", duration:"8–12 days", difficulty:"Moderate–Hard", season:"Late Jun – Sep",
       description:"The most famous route through the Italian Dolomites, beneath jagged limestone towers. Rifugios serve polenta and wine as peaks glow pink at sunset.",
-      highlights:"Tre Cime di Lavaredo, Lagazuoi WWI tunnels, Cinque Torri, enrosadira alpenglow.", accommodation:"Rifugios — many family-run for generations.", luggage:"Some transfer available; higher-altitude route.", cost:"$1,500–$2,500/person" },
+      highlights:"Tre Cime di Lavaredo, Lagazuoi WWI tunnels, Cinque Torri, enrosadira alpenglow.", accommodation:"Rifugios — many family-run for generations.", luggage:"Some transfer available; higher-altitude route.", cost:"$1,500–$2,500/person",
+      links:{official:"https://www.suedtirol.info/en/experience/hiking-walking/alta-via",guide:"https://www.thehiking.club/alta-via-1-dolomites",wiki:"https://en.wikipedia.org/wiki/Alta_Via_1"} },
     { name:"Alta Via 2 — Dolomites", region:"Italy",
       wiki:"Marmolada", why:"Main image of Marmolada — the Dolomites' highest peak and AV2's key landmark",
       distance:"100 mi / 160 km", duration:"10–13 days", difficulty:"Challenging", season:"Jul – Sep",
       description:"The wilder sibling of AV1. Remote terrain, WWI tunnels, via ferrata sections, dramatic rock faces. More adventure, more solitude.",
-      highlights:"WWI fortifications, via ferrata passages, Marmolada glacier, far fewer crowds.", accommodation:"Rustic rifugios.", luggage:"Limited — carry-your-own-pack route.", cost:"$1,200–$2,000/person" },
+      highlights:"WWI fortifications, via ferrata passages, Marmolada glacier, far fewer crowds.", accommodation:"Rustic rifugios.", luggage:"Limited — carry-your-own-pack route.", cost:"$1,200–$2,000/person",
+      links:{official:"https://www.suedtirol.info/en/experience/hiking-walking/alta-via",guide:"https://huttohuthikingdolomites.com/alta-via-2",wiki:"https://en.wikipedia.org/wiki/Marmolada"} },
     { name:"Via Francigena — Tuscany", region:"Italy",
       wiki:"Val d'Orcia", why:"Main image from Val d'Orcia article — the UNESCO landscape the Via Francigena passes through",
       distance:"75–120 mi / 120–190 km", duration:"7–12 days", difficulty:"Easy–Moderate", season:"Apr–Jun, Sep–Oct",
       description:"Rolling hills, cypress-lined roads, medieval towns, and the best food and wine on earth. The ultimate walk for couples who love la dolce vita.",
-      highlights:"San Gimignano, Siena, Val d'Orcia, Brunello di Montalcino.", accommodation:"Agriturismos, historic B&Bs.", luggage:"Well-established.", cost:"$1,500–$2,500/person" },
+      highlights:"San Gimignano, Siena, Val d'Orcia, Brunello di Montalcino.", accommodation:"Agriturismos, historic B&Bs.", luggage:"Well-established.", cost:"$1,500–$2,500/person",
+      links:{official:"https://www.viefrancigene.org/en/",guide:"https://followthecamino.com/en/other-pilgrimage-walks/via-francigena/",wiki:"https://en.wikipedia.org/wiki/Via_Francigena"} },
   ]},
   { section:"Austria", sectionTitle:"Hütten Culture & Alpine Meadows", trails:[
     { name:"The Eagle Walk (Adlerweg)", region:"Tirol, Austria",
       wiki:"Karwendel", why:"Main image from Karwendel article — the mountain range the most popular Eagle Walk sections cross",
       distance:"40–80 mi/section", duration:"5–10 days", difficulty:"Moderate–Hard", season:"Jun – Oct",
       description:"Austria's signature trail across Tirol. Mountain huts with duvets, local beer on tap, and hearty cuisine.",
-      highlights:"Karwendel nature park, ridge walks, Tirolean villages, legendary hütten culture.", accommodation:"Austrian huts and gasthofs.", luggage:"Available on valley stages.", cost:"$1,500–$2,500/person" },
+      highlights:"Karwendel nature park, ridge walks, Tirolean villages, legendary hütten culture.", accommodation:"Austrian huts and gasthofs.", luggage:"Available on valley stages.", cost:"$1,500–$2,500/person",
+      links:{official:"https://www.tyrol.com/activities/sport/hiking/long-distance-hiking-trails/challenging-long-distance-hiking-trails/eagle-walk/",guide:"https://hiking-trails.com/trail/adlerweg/",wiki:"https://en.wikipedia.org/wiki/Eagle_Walk_(Adlerweg)"} },
     { name:"The Lechweg", region:"Austria · Bavaria",
       wiki:"Lech (river)", why:"Main image from the Lech River article — the trail follows this river from source to Füssen",
       distance:"77 mi / 125 km", duration:"7–8 days", difficulty:"Easy–Moderate", season:"Jun – Oct",
       description:"A gentler trek following the turquoise Lech River from Lech am Arlberg to fairy-tale Füssen. River gorges, wildflower meadows, charming villages.",
-      highlights:"Turquoise gorges, Holzgau suspension bridge, wildflower meadows, near Neuschwanstein.", accommodation:"Valley hotels, gasthofs, B&Bs.", luggage:"Fully organized daily transfer.", cost:"$1,500–$2,500/person" },
+      highlights:"Turquoise gorges, Holzgau suspension bridge, wildflower meadows, near Neuschwanstein.", accommodation:"Valley hotels, gasthofs, B&Bs.", luggage:"Fully organized daily transfer.", cost:"$1,500–$2,500/person",
+      links:{official:"https://www.lechweg.com/",guide:"https://www.tyrol.com/activities/sport/hiking/hiking-tours/lechweg-1",wiki:"https://en.wikipedia.org/wiki/Lech_(river)"} },
     { name:"Salzburg Almenweg", region:"Salzburg, Austria",
       wiki:"Großglockner", why:"Main image from Großglockner article — Austria's highest peak visible from the Salzburg alpine pastures",
       distance:"30–60 mi/section", duration:"5–8 days", difficulty:"Moderate", season:"Jun – Oct",
       description:"Over 120 alpine pasture huts. Rolling meadows, cowbells, big views, and cold beer. Quintessential Austria.",
-      highlights:"120+ Almen, mountain panoramas, authentic farm culture, Kaiserschmarrn.", accommodation:"Almen, mountain inns, valley hotels.", luggage:"Available on selected sections.", cost:"$1,200–$2,000/person" },
+      highlights:"120+ Almen, mountain panoramas, authentic farm culture, Kaiserschmarrn.", accommodation:"Almen, mountain inns, valley hotels.", luggage:"Available on selected sections.", cost:"$1,200–$2,000/person",
+      links:{official:"https://www.salzburgerland.com/en/salzburger-almenweg/",guide:"https://huttohuthikingaustria.com/hut-to-hut-hiking-in-austria",wiki:"https://en.wikipedia.org/wiki/Gro%C3%9Fglockner"} },
   ]},
   { section:"Slovenia", sectionTitle:"Europe's Best-Kept Secret", trails:[
     { name:"The Juliana Trail", region:"Slovenia",
       wiki:"Triglav National Park", why:"Main image from Triglav National Park article — the park this trail loops around",
       distance:"168 mi / 270 km", duration:"10–16 days", difficulty:"Easy–Moderate", season:"May – Oct",
       description:"A brilliant loop around Triglav National Park. Gentle elevations, emerald rivers, alpine lakes, charming villages. Switzerland's scenery at half the cost.",
-      highlights:"Soča River, Lake Bohinj, Vintgar Gorge, world-class cuisine.", accommodation:"Family guesthouses, farm stays.", luggage:"Well-organized.", cost:"$1,000–$2,000/person" },
+      highlights:"Soča River, Lake Bohinj, Vintgar Gorge, world-class cuisine.", accommodation:"Family guesthouses, farm stays.", luggage:"Well-organized.", cost:"$1,000–$2,000/person",
+      links:{official:"https://www.slovenia.info/en/stories/juliana-trail-a-long-distance-hiking-trail",guide:"https://www.wanderlustmagazine.com/inspiration/top-hikes-in-slovenia/",wiki:"https://en.wikipedia.org/wiki/Triglav_National_Park"} },
     { name:"Alpe Adria Trail", region:"Austria · Slovenia · Italy",
       wiki:"Alpe-Adria-Trail", why:"Main image from the Alpe Adria Trail article itself — shows the three-country trail",
       distance:"50–100 mi/section", duration:"7–14 days", difficulty:"Easy–Moderate", season:"Jun – Oct",
       description:"From Austria's Grossglockner through Slovenia's Julian Alps to the Adriatic. Glaciers, lakes, forests, and coastal towns. The ultimate Central European sampler.",
-      highlights:"Grossglockner, three countries, Soča Valley, Lake Bled, Adriatic finish.", accommodation:"Huts, guesthouses, hotels.", luggage:"Available on most sections.", cost:"$1,200–$2,500/person" },
+      highlights:"Grossglockner, three countries, Soča Valley, Lake Bled, Adriatic finish.", accommodation:"Huts, guesthouses, hotels.", luggage:"Available on most sections.", cost:"$1,200–$2,500/person",
+      links:{official:"https://www.alpe-adria-trail.com/en/the-trail/",guide:"https://hiking-trails.com/trail/alpe-adria-trail/",wiki:"https://en.wikipedia.org/wiki/Alpe-Adria-Trail"} },
     { name:"Walk of Peace", region:"Slovenia · Italy",
       wiki:"Soča", why:"Main image from the Soča river article — the famously turquoise river the trail follows",
       distance:"140 mi / 230 km", duration:"10–14 days", difficulty:"Moderate", season:"May – Oct",
       description:"Follows the WWI Isonzo Front through the stunning Soča Valley. Beautiful scenery meets poignant history — trenches and memorials against turquoise water.",
-      highlights:"Emerald Soča River, WWI fortifications, Kobarid Museum, limestone gorges.", accommodation:"Guesthouses, farm stays.", luggage:"Available locally.", cost:"$1,000–$1,800/person" },
+      highlights:"Emerald Soča River, WWI fortifications, Kobarid Museum, limestone gorges.", accommodation:"Guesthouses, farm stays.", luggage:"Available locally.", cost:"$1,000–$1,800/person",
+      links:{official:"https://www.thewalkofpeace.com/",guide:"https://www.soca-valley.com/en/in-search-of-adventure/activities/2021021509115911/the-walk-of-peace-from-the-alps-to-the-adriatic/",wiki:"https://en.wikipedia.org/wiki/So%C4%8Da"} },
   ]},
   { section:"Germany", sectionTitle:"Bavarian Charm", trails:[
     { name:"King Ludwig Way", region:"Bavaria, Germany",
       wiki:"Neuschwanstein Castle", why:"Main image from Neuschwanstein Castle article — the fairy-tale castle the trail ends at",
       distance:"75 mi / 120 km", duration:"5–7 days", difficulty:"Easy", season:"May – Oct",
       description:"The most relaxed option. Gentle Bavarian foothills, rolling meadows, sparkling lakes, beer gardens, ending at Neuschwanstein Castle.",
-      highlights:"Neuschwanstein, beer gardens, Starnberger See, wildflower meadows, UNESCO Wieskirche.", accommodation:"Bavarian gasthofs — wood panels, feather duvets, excellent beer.", luggage:"Fully organized.", cost:"$1,200–$1,800/person" },
+      highlights:"Neuschwanstein, beer gardens, Starnberger See, wildflower meadows, UNESCO Wieskirche.", accommodation:"Bavarian gasthofs — wood panels, feather duvets, excellent beer.", luggage:"Fully organized.", cost:"$1,200–$1,800/person",
+      links:{official:"https://www.fuessen.de/en/lechweg/",guide:"https://macsadventure.com/us/tour-2304/king-ludwigs-way/",wiki:"https://en.wikipedia.org/wiki/Neuschwanstein_Castle"} },
   ]},
 ];
 
@@ -168,6 +184,11 @@ async function init() {
           <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">${t.accommodation}</div></div>
           <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">${t.luggage}</div></div>
           <div class="cost-badge">${t.cost}</div>
+          ${t.links ? `<div class="trail-links">
+            <a href="${t.links.official}" target="_blank" rel="noopener" class="link-official">🏔 Official Tourism</a>
+            <a href="${t.links.guide}" target="_blank" rel="noopener" class="link-guide">🥾 Trail Guide</a>
+            <a href="${t.links.wiki}" target="_blank" rel="noopener" class="link-wiki">📖 Wikipedia</a>
+          </div>` : ''}
         </div></article>`;
     }
   }
