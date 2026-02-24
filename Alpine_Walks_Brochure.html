@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpine Walks — Inn-to-Inn Trekking Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e44;
+    --cream: #faf6f0;
+    --warm-white: #fefcf9;
+    --accent: #b8553a;
+    --accent-light: #d4745e;
+    --gold: #c9a84c;
+    --teal: #2a7a6d;
+    --dark: #2c2c2c;
+    --mid: #5a5a5a;
+    --light-border: #e2ddd5;
+    --card-shadow: 0 4px 24px rgba(26,46,68,0.08);
+    --card-hover: 0 8px 40px rgba(26,46,68,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', Georgia, serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+    opacity: 0.55;
+    filter: saturate(0.8);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26,46,68,0.3) 0%, rgba(26,46,68,0.7) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content .overline {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-content .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+  }
+
+  .hero-content .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-content .tagline {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: bob 2s infinite ease-in-out;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: rgba(255,255,255,0.3);
+    margin: 0.5rem auto 0;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── INTRO ─── */
+  .intro {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+  }
+
+  .intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro p {
+    font-size: 1.1rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── QUICK REF ─── */
+  .quick-ref {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+  }
+
+  .quick-ref h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--light-border);
+  }
+
+  .ref-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .ref-label {
+    font-weight: 700;
+    color: var(--teal);
+    min-width: 180px;
+    flex-shrink: 0;
+  }
+
+  .ref-value { color: var(--mid); }
+
+  /* ─── TRAIL CARDS ─── */
+  .trails-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin: 4rem 0 2.5rem;
+  }
+
+  .section-header .flag {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--navy);
+  }
+
+  .section-header .rule {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1rem auto 0;
+  }
+
+  .trail-card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 3rem;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .trail-card:hover { box-shadow: var(--card-hover); }
+
+  .trail-card .card-images {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 3px;
+    background: var(--light-border);
+  }
+
+  .trail-card .card-images.single {
+    grid-template-columns: 1fr;
+    grid-template-rows: 400px;
+  }
+
+  .trail-card .card-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .trail-card .card-images img:hover {
+    transform: scale(1.03);
+  }
+
+  .trail-card .card-images .main-img {
+    grid-row: 1 / -1;
+  }
+
+  .card-body {
+    padding: 2rem 2.5rem 2.5rem;
+  }
+
+  .card-body .region {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .card-body .description {
+    font-size: 1.05rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Quick facts strip */
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--light-border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .fact {
+    background: var(--cream);
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+  }
+
+  .fact .fact-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .fact .fact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Detail rows */
+  .detail-section {
+    margin-bottom: 0.75rem;
+  }
+
+  .detail-section .detail-label {
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .detail-section .detail-value {
+    font-size: 0.95rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .cost-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── PLANNING & PICKS ─── */
+  .planning {
+    background: var(--navy);
+    color: #fff;
+    padding: 5rem 2rem;
+    margin-top: 3rem;
+  }
+
+  .planning-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .planning h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .planning .rule {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  .planning-item {
+    margin-bottom: 1.5rem;
+  }
+
+  .planning-item .p-label {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .planning-item p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .picks {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .picks h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .picks .rule {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  .pick {
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .pick .pick-label {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+
+  .pick p {
+    color: var(--mid);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    color: var(--mid);
+    border-top: 1px solid var(--light-border);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .trail-card .card-images {
+      grid-template-columns: 1fr;
+      grid-template-rows: 250px;
+    }
+    .trail-card .card-images .main-img { grid-row: auto; }
+    .trail-card .card-images img:nth-child(2),
+    .trail-card .card-images img:nth-child(3) { display: none; }
+    .facts-strip { grid-template-columns: repeat(2, 1fr); }
+    .ref-row { flex-direction: column; gap: 0; }
+    .ref-label { min-width: auto; }
+    .card-body { padding: 1.5rem; }
+  }
+
+  @media print {
+    .hero { height: auto; min-height: auto; padding: 3rem 2rem; }
+    .trail-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="overline">Inn-to-Inn Trekking Guide</div>
+    <h1>Alpine Walks</h1>
+    <div class="divider"></div>
+    <div class="subtitle">Central Europe & the Alps</div>
+    <p class="tagline">15 world-class routes · luggage transfer · comfortable inns</p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ════════════ INTRO ════════════ -->
+<section class="intro">
+  <h2>Walk All Day, Sleep in Comfort</h2>
+  <p>Fifteen of the finest inn-to-inn walking routes across the Alps and Central Europe — each selected for spectacular scenery, comfortable overnight stays, and luggage transfer services. Hike all day with just a daypack and find your bags waiting at your next hotel, guesthouse, or mountain hut.</p>
+  <p>From gentle Bavarian valley walks to challenging high-alpine traverses beneath the Matterhorn, there's a route here for every mood.</p>
+</section>
+
+<section class="quick-ref">
+  <h3>Quick Reference — By Difficulty</h3>
+  <div class="ref-row"><span class="ref-label">Relaxed & Scenic</span><span class="ref-value">King Ludwig Way · Lechweg · Via Francigena</span></div>
+  <div class="ref-row"><span class="ref-label">Moderate & Rewarding</span><span class="ref-value">Tour du Mont Blanc · Bernese Oberland · Jungfrau · Juliana Trail · Salzburg Almenweg · Alpe Adria · Walk of Peace · Eagle Walk</span></div>
+  <div class="ref-row"><span class="ref-label">Challenging & Epic</span><span class="ref-value">Walker's Haute Route · Tour of Monte Rosa · Alta Via 1 · Alta Via 2</span></div>
+
+  <h3 style="margin-top: 2rem;">Quick Reference — By Budget</h3>
+  <div class="ref-row"><span class="ref-label">Best Value</span><span class="ref-value">Juliana Trail · Walk of Peace · Alta Via 1 & 2 · Salzburg Almenweg</span></div>
+  <div class="ref-row"><span class="ref-label">Mid-Range</span><span class="ref-value">TMB · Eagle Walk · Lechweg · King Ludwig Way · Via Francigena · Alpe Adria · Monte Rosa</span></div>
+  <div class="ref-row"><span class="ref-label">Premium</span><span class="ref-value">Walker's Haute Route · Bernese Oberland · Tour of Jungfrau</span></div>
+</section>
+
+<!-- ════════════ TRAILS ════════════ -->
+<div class="trails-container">
+
+<!-- ── SWITZERLAND & FRANCE ── -->
+<div class="section-header">
+  <div class="flag">Switzerland & France</div>
+  <h2>The Alpine Classics</h2>
+  <div class="rule"></div>
+</div>
+
+<!-- TMB -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mont Blanc massif" loading="lazy">
+    <img src="https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Alpine trail" loading="lazy">
+    <img src="https://images.pexels.com/photos/2098427/pexels-photo-2098427.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Mountain hut" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">France · Italy · Switzerland</div>
+    <h3>Tour du Mont Blanc</h3>
+    <p class="description">The gold standard for hut-to-hut trekking. The TMB circles the entire Mont Blanc massif through three countries, crossing high passes with staggering views of glaciers, wildflower meadows, and Europe's highest peak. Each day brings a different national flavor — French alpine charm, Italian warmth, and Swiss precision — all connected by a superbly maintained trail.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">110 mi / 170 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">7–11 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Late Jun – Sep</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Views of Mont Blanc from every angle, crossing into three countries, the dramatic Grand Col Ferret, Italian Val Ferret with its local cheeses and wines.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Mountain refuges, valley hotels, and charming auberges — from dormitory-style huts to comfortable 3-star hotels in towns like Courmayeur and Les Houches.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Excellent. Multiple operators (UTracks, Macs Adventure, KE Adventure) offer self-guided packages with daily luggage transfer.</div></div>
+    <div class="cost-badge">$2,000–$3,500 per person</div>
+  </div>
+</article>
+
+<!-- Haute Route -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/1054289/pexels-photo-1054289.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Matterhorn and alpine valley" loading="lazy">
+    <img src="https://images.pexels.com/photos/933054/pexels-photo-933054.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Swiss Alps hiking" loading="lazy">
+    <img src="https://images.pexels.com/photos/1658967/pexels-photo-1658967.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Alpine pass hiking" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Switzerland · France</div>
+    <h3>Walker's Haute Route</h3>
+    <p class="description">The hiking version of the legendary mountaineering route from Chamonix to Zermatt. Often considered the next step up from the TMB, the Haute Route traverses the heart of the Pennine Alps, passing beneath some of the highest peaks in Europe. You'll cross high alpine passes daily, descend into deep valleys, and finish with the unforgettable approach to Zermatt with the Matterhorn filling the horizon.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">120 mi / 190 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">12–14 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Challenging</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jul – Sep</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Over a dozen 4,000m peaks including the Matterhorn and Grand Combin. Wild alpine passes above 2,800m. Charming Swiss villages like Arolla and Grächen.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Mountain hotels, valley inns, and higher-altitude refuges. Swiss hospitality means even simple places are comfortable.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available on valley-to-valley stages. On high pass days, you carry a daypack. Operators like Macs Adventure offer supported packages.</div></div>
+    <div class="cost-badge">$3,000–$5,000 per person</div>
+  </div>
+</article>
+
+<!-- Bernese Oberland -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Eiger Mönch Jungfrau" loading="lazy">
+    <img src="https://images.pexels.com/photos/1612351/pexels-photo-1612351.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Swiss waterfall valley" loading="lazy">
+    <img src="https://images.pexels.com/photos/2335126/pexels-photo-2335126.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Swiss mountain village" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Switzerland</div>
+    <h3>Bernese Oberland Trail</h3>
+    <p class="description">Walk beneath the legendary north faces of the Eiger, Mönch, and Jungfrau through emerald valleys with thundering waterfalls, ride historic mountain railways between stages, and stay in storybook Swiss villages like Grindelwald, Mürren, and Lauterbrunnen.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">50–70 mi / 80–110 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">5–8 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">The Eiger north face up close, Lauterbrunnen's 72 waterfalls, the car-free village of Mürren on a cliff edge, and views from Kleine Scheidegg.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Charming Swiss hotels and gasthofs in mountain villages. Consistently comfortable with excellent dining.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Well-organized between valley accommodations. Swiss efficiency at its finest.</div></div>
+    <div class="cost-badge">$2,500–$4,000 per person</div>
+  </div>
+</article>
+
+<!-- Tour of Jungfrau -->
+<article class="trail-card">
+  <div class="card-images single">
+    <img src="https://images.pexels.com/photos/1183099/pexels-photo-1183099.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Jungfrau region panorama" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Switzerland</div>
+    <h3>Tour of the Jungfrau</h3>
+    <p class="description">A shorter circuit around the Jungfrau massif that's less famous than the TMB but arguably just as beautiful. Connects classic Bernese Oberland villages in a satisfying loop. Excellent if you want world-class Swiss scenery without a two-week commitment.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">40–50 mi / 65–80 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">5–7 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Dramatic glacier views, the Lauterbrunnen valley, panoramic ridge walks, and car-free cliffside villages of Mürren and Wengen.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available throughout. Can combine with train connections for flexibility.</div></div>
+    <div class="cost-badge">$2,000–$3,500 per person</div>
+  </div>
+</article>
+
+<!-- ── ITALY ── -->
+<div class="section-header">
+  <div class="flag">Italy</div>
+  <h2>Dolomites, Monte Rosa & Tuscany</h2>
+  <div class="rule"></div>
+</div>
+
+<!-- Tour of Monte Rosa -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2686558/pexels-photo-2686558.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Monte Rosa alpine scenery" loading="lazy">
+    <img src="https://images.pexels.com/photos/1287145/pexels-photo-1287145.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Alpine meadow" loading="lazy">
+    <img src="https://images.pexels.com/photos/1366957/pexels-photo-1366957.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Mountain glacier" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Italy · Switzerland</div>
+    <h3>Tour of Monte Rosa</h3>
+    <p class="description">A magnificent circuit around Europe's second-highest massif, crossing repeatedly between Italian and Swiss valleys. Less crowded than the TMB but equally spectacular. Discover the unique Walser culture — German-speaking communities nestled deep in Italian valleys — and some of the most impressive glacier scenery in the Alps.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">95 mi / 150 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">9–11 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Challenging</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jul – Sep</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">The enormous Monte Rosa east face glacier wall, crossing the Theodul Pass with Matterhorn views, charming Walser villages like Gressoney and Macugnaga.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available on most stages through operators like Trekking Alps. Some high passes require a daypack.</div></div>
+    <div class="cost-badge">$2,000–$3,500 per person</div>
+  </div>
+</article>
+
+<!-- Alta Via 1 -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2724664/pexels-photo-2724664.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Dolomites peaks" loading="lazy">
+    <img src="https://images.pexels.com/photos/2132008/pexels-photo-2132008.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Dolomites trail" loading="lazy">
+    <img src="https://images.pexels.com/photos/3769138/pexels-photo-3769138.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Mountain rifugio" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Italy — Dolomites</div>
+    <h3>Alta Via 1</h3>
+    <p class="description">The most famous high-level route through the Italian Dolomites, traversing beneath jagged limestone towers unlike anywhere else on earth. The trail connects rifugios where hikers gather over polenta and local wine as the peaks glow pink at sunset — the famous enrosadira alpenglow.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">75 mi / 120 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">8–12 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate–Hard</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Late Jun – Sep</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Tre Cime di Lavaredo, the Lagazuoi WWI tunnels, Cinque Torri's five towers, and the pink-orange alpenglow at sunset.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Rifugios ranging from basic to surprisingly comfortable — many family-run for generations with multi-course Italian dinners.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Some operators offer transfer on selected stages. Higher-altitude route where you'll carry your own pack on many days.</div></div>
+    <div class="cost-badge">$1,500–$2,500 per person</div>
+  </div>
+</article>
+
+<!-- Alta Via 2 -->
+<article class="trail-card">
+  <div class="card-images single">
+    <img src="https://images.pexels.com/photos/2113566/pexels-photo-2113566.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dramatic Dolomites peaks" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Italy — Dolomites</div>
+    <h3>Alta Via 2</h3>
+    <p class="description">The wilder, more demanding sibling of AV1. Cuts deeper into the Dolomites through remote terrain, passing through WWI tunnels, via ferrata sections with fixed cables and ladders, and beneath dramatic vertical rock faces. For couples who want more adventure and solitude.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">100 mi / 160 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">10–13 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Challenging</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jul – Sep</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">WWI fortifications and tunnels, via ferrata passages, the Marmolada glacier, and far fewer crowds than AV1.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Limited — this is a carry-your-own-pack route. Best for experienced hikers.</div></div>
+    <div class="cost-badge">$1,200–$2,000 per person</div>
+  </div>
+</article>
+
+<!-- Via Francigena -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2440061/pexels-photo-2440061.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tuscan rolling hills" loading="lazy">
+    <img src="https://images.pexels.com/photos/2422259/pexels-photo-2422259.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Medieval Tuscan town" loading="lazy">
+    <img src="https://images.pexels.com/photos/51947/tuscany-grape-field-nature-51947.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tuscan vineyard" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Italy — Tuscany</div>
+    <h3>Via Francigena — Tuscany Section</h3>
+    <p class="description">A completely different flavor — rolling hills, cypress-lined roads, medieval hilltop towns, and some of the best food and wine on earth. Walk from San Miniato to Siena through the Val d'Orcia, a UNESCO World Heritage landscape. The ultimate walk for couples who love food, wine, and history.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">75–120 mi / 120–190 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">7–12 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Easy–Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Apr–Jun, Sep–Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">San Gimignano's towers, Siena's Piazza del Campo, the Val d'Orcia, Brunello di Montalcino wine country, and extraordinary Tuscan cuisine at every stop.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Agriturismos (farm stays), small hotels, and historic B&Bs in medieval towns. A highlight, not just a place to sleep.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Well-established through Italian walking holiday operators.</div></div>
+    <div class="cost-badge">$1,500–$2,500 per person</div>
+  </div>
+</article>
+
+<!-- ── AUSTRIA ── -->
+<div class="section-header">
+  <div class="flag">Austria</div>
+  <h2>Hütten Culture & Alpine Meadows</h2>
+  <div class="rule"></div>
+</div>
+
+<!-- Eagle Walk -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/1008155/pexels-photo-1008155.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tirolean Alps" loading="lazy">
+    <img src="https://images.pexels.com/photos/247600/pexels-photo-247600.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Austrian mountain trail" loading="lazy">
+    <img src="https://images.pexels.com/photos/1658966/pexels-photo-1658966.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Alpine hut Austria" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Tirol, Austria</div>
+    <h3>The Eagle Walk (Adlerweg)</h3>
+    <p class="description">Austria's signature trail stretches across Tirol in the shape of an eagle. The most popular sections wind through the Karwendel and Lechtal Alps, connecting mountain huts that are notably more comfortable than their Swiss or French equivalents — think duvets, local beer on tap, and hearty Austrian cuisine.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">40–80 mi per section</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">5–10 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate–Hard</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Wild Karwendel nature park, panoramic ridge walks, traditional Tirolean villages, and legendary Austrian hütten culture.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available on valley-to-valley stages. Some operators offer supported sections.</div></div>
+    <div class="cost-badge">$1,500–$2,500 per person</div>
+  </div>
+</article>
+
+<!-- Lechweg -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2662116/pexels-photo-2662116.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Turquoise alpine river" loading="lazy">
+    <img src="https://images.pexels.com/photos/1770809/pexels-photo-1770809.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Alpine meadow Austria" loading="lazy">
+    <img src="https://images.pexels.com/photos/2437291/pexels-photo-2437291.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Austrian village" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Austria · Bavaria</div>
+    <h3>The Lechweg</h3>
+    <p class="description">A gentler, more accessible Alpine trek following the beautiful Lech River from glamorous Lech am Arlberg to fairy-tale Füssen in Bavaria. One of the best options for couples who want stunning scenery without intense mountain passes — turquoise river gorges, wildflower meadows, and charming villages all the way.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">77 mi / 125 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">7–8 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Easy–Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Turquoise Lech River gorges, the suspension bridge at Holzgau, wildflower meadows, and arriving at Füssen near Neuschwanstein Castle.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Fully set up with daily luggage transfer. One of the best-organized inn-to-inn trails in the Alps.</div></div>
+    <div class="cost-badge">$1,500–$2,500 per person</div>
+  </div>
+</article>
+
+<!-- Salzburg Almenweg -->
+<article class="trail-card">
+  <div class="card-images single">
+    <img src="https://images.pexels.com/photos/2440024/pexels-photo-2440024.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Austrian alpine meadow with cows" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Salzburg, Austria</div>
+    <h3>Salzburg Almenweg</h3>
+    <p class="description">A sprawling loop connecting over 120 alpine pasture huts (Almen). Rolling green pastures with cowbells as your soundtrack, big mountain views, and a cold beer at the next Alm. Quintessential Austria — including the best Kaiserschmarrn (fluffy shredded pancakes) in the Alps.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">30–60 mi per section</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">5–8 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">120+ traditional alpine huts, rolling meadows, mountain panoramas, authentic farm culture, and exceptional local cuisine.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available on selected sections through local tourism offices.</div></div>
+    <div class="cost-badge">$1,200–$2,000 per person</div>
+  </div>
+</article>
+
+<!-- ── SLOVENIA ── -->
+<div class="section-header">
+  <div class="flag">Slovenia</div>
+  <h2>Europe's Best-Kept Secret</h2>
+  <div class="rule"></div>
+</div>
+
+<!-- Juliana Trail -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Lake Bohinj Julian Alps" loading="lazy">
+    <img src="https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Slovenian mountain village" loading="lazy">
+    <img src="https://images.pexels.com/photos/2559941/pexels-photo-2559941.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Julian Alps trail" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Slovenia — Julian Alps</div>
+    <h3>The Juliana Trail</h3>
+    <p class="description">A brilliantly designed loop around Triglav National Park. Unlike high mountain routes, the Juliana stays at gentler elevations, connecting charming villages, emerald rivers, alpine lakes, and lush forests. Slovenia rivals Switzerland in scenery at a fraction of the cost, with incredible food, wine, and warm hospitality.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">168 mi / 270 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">10–16 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Easy–Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">May – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">The impossibly turquoise Soča River, Lake Bohinj, Vintgar Gorge, traditional villages, world-class cuisine, and Julian Alps panoramas without the crowds.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Family-run guesthouses, small hotels, and farm stays. Slovenian hospitality is warm and genuine.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Well-organized through Slovenian tour operators. Designed from the start with self-guided walkers in mind.</div></div>
+    <div class="cost-badge">$1,000–$2,000 per person</div>
+  </div>
+</article>
+
+<!-- Alpe Adria -->
+<article class="trail-card">
+  <div class="card-images single">
+    <img src="https://images.pexels.com/photos/2832039/pexels-photo-2832039.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Alpine lake in Slovenia" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Austria · Slovenia · Italy</div>
+    <h3>Alpe Adria Trail</h3>
+    <p class="description">An extraordinary trail from Austria's highest peak (Grossglockner) through Slovenia's Julian Alps to the Adriatic coast near Trieste. Walk selected sections for the ultimate Central European sampler — glaciers, alpine lakes, Slovenian forests, and Italian coastal towns all on one route.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">50–100 mi per section</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">7–14 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Easy–Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Jun – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Grossglockner panorama, crossing three countries and cultures, the Soča Valley's emerald waters, Lake Bled, and finishing at the Adriatic.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available on most sections through operators like Bookatrek and local agencies.</div></div>
+    <div class="cost-badge">$1,200–$2,500 per person</div>
+  </div>
+</article>
+
+<!-- Walk of Peace -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2835436/pexels-photo-2835436.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Soča River turquoise" loading="lazy">
+    <img src="https://images.pexels.com/photos/1562/italian-landscape-mountains-nature.jpg?auto=compress&cs=tinysrgb&w=500" alt="Mountain valley" loading="lazy">
+    <img src="https://images.pexels.com/photos/1578750/pexels-photo-1578750.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Forest trail" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Slovenia · Italy</div>
+    <h3>Walk of Peace</h3>
+    <p class="description">A unique trail following the WWI Isonzo Front through Slovenia's stunning Soča Valley. Combines some of Europe's most beautiful natural scenery with deeply poignant history — trenches, fortifications, and memorials set against turquoise rivers and dramatic limestone mountains. A walk that stays with you.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">140 mi / 230 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">10–14 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Moderate</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">May – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">The emerald Soča River, WWI fortifications and museums, the Kobarid Museum, limestone gorges, and breathtaking landscape.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Available through local Slovenian operators.</div></div>
+    <div class="cost-badge">$1,000–$1,800 per person</div>
+  </div>
+</article>
+
+<!-- ── GERMANY ── -->
+<div class="section-header">
+  <div class="flag">Germany</div>
+  <h2>Bavarian Charm</h2>
+  <div class="rule"></div>
+</div>
+
+<!-- King Ludwig Way -->
+<article class="trail-card">
+  <div class="card-images">
+    <img class="main-img" src="https://images.pexels.com/photos/2907528/pexels-photo-2907528.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bavarian Alps lake" loading="lazy">
+    <img src="https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Bavarian village" loading="lazy">
+    <img src="https://images.pexels.com/photos/1064162/pexels-photo-1064162.jpeg?auto=compress&cs=tinysrgb&w=500" alt="German alpine meadow" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="region">Bavaria, Germany</div>
+    <h3>King Ludwig Way</h3>
+    <p class="description">The most relaxed option — a gentle walk through Bavarian foothills from Starnberg to Füssen, ending at the fairy-tale Neuschwanstein Castle. Rolling meadows, sparkling lakes, beer gardens, and storybook villages. Perfect for couples who want charm, comfort, and culture over mountain challenge.</p>
+    <div class="facts-strip">
+      <div class="fact"><div class="fact-label">Distance</div><div class="fact-value">75 mi / 120 km</div></div>
+      <div class="fact"><div class="fact-label">Duration</div><div class="fact-value">5–7 days</div></div>
+      <div class="fact"><div class="fact-label">Difficulty</div><div class="fact-value">Easy</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">May – Oct</div></div>
+    </div>
+    <div class="detail-section"><div class="detail-label">Highlights</div><div class="detail-value">Neuschwanstein Castle, Bavarian beer gardens, Starnberger See and Ammersee lakes, wildflower meadows, and the UNESCO Wieskirche.</div></div>
+    <div class="detail-section"><div class="detail-label">Accommodation</div><div class="detail-value">Traditional Bavarian gasthofs — wood-paneled dining rooms, feather duvets, and excellent local beer.</div></div>
+    <div class="detail-section"><div class="detail-label">Luggage Transfer</div><div class="detail-value">Fully organized. Eurohike and others offer complete self-guided packages.</div></div>
+    <div class="cost-badge">$1,200–$1,800 per person</div>
+  </div>
+</article>
+
+</div><!-- end trails-container -->
+
+<!-- ════════════ PLANNING ════════════ -->
+<section class="planning">
+  <div class="planning-inner">
+    <h2>Planning Notes</h2>
+    <div class="rule"></div>
+    <div class="planning-item"><span class="p-label">Best Season:</span><p>Late June through mid-September for most Alpine routes. July–August is peak; September is quieter with golden light. Tuscany and Bavaria extend into October.</p></div>
+    <div class="planning-item"><span class="p-label">Booking:</span><p>For the TMB, Haute Route, and Alta Via 1, book 4–6 months ahead in peak season. Slovenian and Austrian routes can often be booked 2–3 months out.</p></div>
+    <div class="planning-item"><span class="p-label">How Luggage Transfer Works:</span><p>On valley routes, leave your bag at reception with a tag each morning — it arrives at your next stop by afternoon. On high mountain routes, transfer happens between valley stages; you carry a daypack over passes.</p></div>
+    <div class="planning-item"><span class="p-label">What to Pack:</span><p>Your main bag goes ahead. Carry a daypack with water, rain jacket, snacks, camera, and layers. Your shoulders and knees will thank you.</p></div>
+    <div class="planning-item"><span class="p-label">Value Tiers:</span><p>Swiss routes: $150–$250/night. Austrian routes: $80–$150/night (best comfort-to-value). Slovenian & Italian rifugios: $40–$100/night (world-class value).</p></div>
+    <div class="planning-item"><span class="p-label">Operators:</span><p>Macs Adventure, UTracks, KE Adventure Travel, Alpine Exploratory, Eurohike, Trekking Alps, and Mountain Bug all offer self-guided packages.</p></div>
+  </div>
+</section>
+
+<!-- ════════════ TOP PICKS ════════════ -->
+<section class="picks">
+  <h2>Our Top Picks</h2>
+  <div class="rule"></div>
+  <div class="pick">
+    <div class="pick-label">For your first big Alpine trek together</div>
+    <p><strong>Tour du Mont Blanc</strong> — Perfectly balanced between challenge and comfort, seamless logistics, and the three-country circuit feels like a proper adventure.</p>
+  </div>
+  <div class="pick">
+    <div class="pick-label">For incredible value and fewer crowds</div>
+    <p><strong>Juliana Trail</strong> — Scenery rivaling Switzerland, warm hospitality, phenomenal food, and roughly half the cost. The smart pick.</p>
+  </div>
+  <div class="pick">
+    <div class="pick-label">For food and wine lovers</div>
+    <p><strong>Via Francigena through Tuscany</strong> — Walking through the Val d'Orcia with Brunello waiting at your agriturismo. As good as life gets.</p>
+  </div>
+  <div class="pick">
+    <div class="pick-label">For the most relaxed trip</div>
+    <p><strong>Lechweg or King Ludwig Way</strong> — Gentle valley walking, beautiful scenery, excellent accommodation, and a pace that lets you enjoy every moment.</p>
+  </div>
+  <div class="pick">
+    <div class="pick-label">For the ultimate challenge</div>
+    <p><strong>Walker's Haute Route</strong> — Two weeks of the finest Alpine scenery in the world, finishing with the Matterhorn. A bucket-list walk.</p>
+  </div>
+</section>
+
+<footer>
+  Alpine Walks — A Guide for JJ & His Fiancée · 2026<br><small style="color:#999">Photos provided by <a href="https://www.pexels.com" style="color:#999">Pexels</a></small>
+</footer>
+
+</body>
+</html>
